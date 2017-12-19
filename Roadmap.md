@@ -1,4 +1,4 @@
-_Last updated 12/19/2017 by @ElveMonky_
+_Last updated 12/19/2017 by @ElvenMonky_
 
 # Support of [Interfaces](https://developer.amazon.com/docs/custom-skills/request-types-reference.html#service-interface-reference-json).
 As of [this commit](https://github.com/AreYouFreeBusy/AlexaSkillsKit.NET/commit/ece6b09968cf50e49de9cd9c734ab4e4cbdd16fe) source code provides quite consistent implementation with following notes:
