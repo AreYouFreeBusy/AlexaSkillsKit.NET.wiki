@@ -2,4 +2,4 @@ Welcome to the AlexaSkillsKit.NET wiki!
 
 # Table of Contents
 
-* Roadmap
+* [Roadmap](https://github.com/AreYouFreeBusy/AlexaSkillsKit.NET/wiki/Roadmap)
