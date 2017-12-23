@@ -8,19 +8,16 @@ As of [this commit](https://github.com/AreYouFreeBusy/AlexaSkillsKit.NET/commit/
 Next step can be to publish new version of NuGet package with these changes (presumably 1.6).
 
 # .Net Core support
-There is a quite good [port](https://github.com/tonysurma/AlexaSkillsKit.NET/tree/dotnetcore) by @tonysurma. With few issues:
+There is a quite good [port](https://github.com/tonysurma/AlexaSkillsKit.NET/tree/dotnetcore) by @tonysurma.
 
-* In [SpeechletRequestSignatureVerifier.cs](https://github.com/tonysurma/AlexaSkillsKit.NET/blob/dotnetcore/AlexaSkillsKit.Lib/Authentication/SpeechletRequestSignatureVerifier.cs) in line 200 should be `if (_certCacheAbsoluteExpiration **<** DateTimeOffset.UtcNow)`
-* ".vscode" folders should not be under version control.
-
-The problem for original library is quite deeper.
+The problem for original library is a bit deeper.
 
 First point is related to AlexaSkillsKit.Net library development environment. Current solution supports VS 2012 IDE. [.Net Standard](https://docs.microsoft.com/en-us/dotnet/standard/net-standard) requires at least ".NET Core 1.x SDK" to target .Net Framework, which in turn requires at least VS 2015 (preferably VS 2017 or VS Code) as a development environment.
 Problem can be solved by having separate project and solution files for 2 versions.
 
-Form NuGet perspective we need to provide multi-target NuGet package to allow VS 2012 users to continue to use the library. It looks like [.Net Standard NuGet packages support will never be added to VS 2012](https://github.com/NuGet/Home/issues/3131) And unfortunately, new way to [declare NuGet packages in .csproj file](https://docs.microsoft.com/en-us/nuget/guides/create-net-standard-packages-vs2017) does not seem to support multi-targeting and only creates .Net Standard NuGet packages. So, we probably stick to the .nuspec as described [here](https://docs.microsoft.com/en-us/nuget/create-packages/supporting-multiple-target-frameworks). This also enforces destination files project structure, when preparing NuGet package for publishing.
+From NuGet perspective we need to provide multi-target NuGet package to allow VS 2012 users to continue to use the library. It looks like [.Net Standard NuGet packages support will never be added to VS 2012](https://github.com/NuGet/Home/issues/3131) And unfortunately, new way to [declare NuGet packages in .csproj file](https://docs.microsoft.com/en-us/nuget/guides/create-net-standard-packages-vs2017) does not seem to support multi-targeting and only creates .Net Standard NuGet packages. So, we probably stick to the .nuspec as described [here](https://docs.microsoft.com/en-us/nuget/create-packages/supporting-multiple-target-frameworks). This also enforces destination files project structure, when preparing NuGet package for publishing.
 
-Alternative approach would be to have separate branch and possibly separate NuGet feed for .Net Standard library version. This however complicates sharing of feature development.
+Alternative approach would be to have separate branch and possibly separate NuGet feed for .Net Standard library version. This however complicates sharing of feature development. We can also consider to drop VS 2012 support for v2.0 release.
 
 Estimated version to support this feature is 2.0. However, there are few more thing to consider to be included in 2.0 release as described in "Extensibility" section below.
 
